@@ -1,0 +1,32 @@
+{
+  "name": "Minly",
+  "short_name": "Minly",
+  "description": "Software, data and AI for healthcare, legal and financial teams.",
+  "start_url": "index.html",
+  "display": "browser",
+  "background_color": "#0c0e0d",
+  "theme_color": "#0c0e0d",
+  "icons": [
+    {
+      "src": "assets/img/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    },
+    {
+      "src": "assets/img/favicon-32.png",
+      "type": "image/png",
+      "sizes": "32x32"
+    },
+    {
+      "src": "assets/img/favicon-16.png",
+      "type": "image/png",
+      "sizes": "16x16"
+    },
+    {
+      "src": "assets/img/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    }
+  ]
+}
