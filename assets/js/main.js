@@ -694,7 +694,10 @@
   });
 
   /* ---------------------------------------------------------------------
-     Contact form: validate, then compose a mailto message
+     Contact form: validate, then send the note to the Google Sheet (Apps
+     Script web app URL in data-endpoint on the form). Each submission lands
+     as a new row in the sheet. If no endpoint is set, or the request fails,
+     the form falls back to opening a pre-filled email to CONTACT_EMAIL.
      --------------------------------------------------------------------- */
   var form = document.querySelector("[data-contact-form]");
   if (form) {
@@ -758,8 +761,32 @@
       });
     });
 
+    var EMAIL = "contact@minly.ai";
+    var submitBtn = form.querySelector("[data-submit]");
+    var submitLabel = form.querySelector("[data-submit-label]");
+    var honeypot = form.querySelector("[data-hp]");
+    var busy = false;
+
+    function sheetEndpoint() {
+      return (form.getAttribute("data-endpoint") || "").trim();
+    }
+
+    /* With a sheet endpoint the form sends directly; without one it opens the
+       mail app. The static hint says the fallback, so only swap it when a
+       endpoint is actually configured. */
+    if (sheetEndpoint() && status) {
+      status.textContent = "Sent straight to us. We reply to the address you leave.";
+    }
+
+    function sendByMail(name, email, org, message) {
+      var lines = [message, "", "--", name + (org ? ", " + org : ""), email];
+      var subject = "Project enquiry: " + name;
+      return "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+    }
+
     form.addEventListener("submit", function (event) {
       event.preventDefault();
+      if (busy) return;
       var valid = true;
       var firstInvalid = null;
       controls.forEach(function (input) {
@@ -782,19 +809,71 @@
       var org = form.elements.organisation.value.trim();
       var message = form.elements.message.value.trim();
 
-      var lines = [message, "", "--", name + (org ? ", " + org : ""), email];
-      var subject = "Project enquiry: " + name;
-      var href =
-        "mailto:hello@minly.studio?subject=" +
-        encodeURIComponent(subject) +
-        "&body=" +
-        encodeURIComponent(lines.join("\n"));
-
-      if (status) {
-        status.textContent = "Opening your mail app… If nothing happens, write to hello@minly.studio.";
-        status.classList.add("is-ok");
+      /* Honeypot filled: silently pretend success, send nothing. */
+      if (honeypot && honeypot.value) {
+        if (status) {
+          status.textContent = "Thank you. We have your note.";
+          status.classList.add("is-ok");
+        }
+        form.reset();
+        return;
       }
-      window.location.href = href;
+
+      /* No endpoint configured: keep the old mail-app behaviour. */
+      var endpoint = sheetEndpoint();
+      if (!endpoint) {
+        if (status) {
+          status.textContent = "Opening your mail app… If nothing happens, write to " + EMAIL + ".";
+          status.classList.add("is-ok");
+        }
+        window.location.href = sendByMail(name, email, org, message);
+        return;
+      }
+
+      var data = new URLSearchParams();
+      data.set("name", name);
+      data.set("email", email);
+      data.set("organisation", org);
+      data.set("message", message);
+      data.set("page", window.location.pathname);
+
+      busy = true;
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitLabel) submitLabel.textContent = "Sending…";
+      if (status) {
+        status.textContent = "Sending your note…";
+        status.classList.remove("is-ok");
+      }
+
+      fetch(endpoint, { method: "POST", body: data, redirect: "follow" })
+        .then(function (res) {
+          return res.text().then(function (text) {
+            var ok = res.ok;
+            try {
+              var json = JSON.parse(text);
+              if (json && json.ok === false) ok = false;
+            } catch (e) {}
+            if (!ok) throw new Error("send failed");
+          });
+        })
+        .then(function () {
+          form.reset();
+          if (status) {
+            status.textContent = "Thank you. We have your note and will reply to " + email + ".";
+            status.classList.add("is-ok");
+          }
+        })
+        .catch(function () {
+          if (status) {
+            status.textContent = "Could not send from here. Write to " + EMAIL + " instead, or try again.";
+            status.classList.remove("is-ok");
+          }
+        })
+        .then(function () {
+          busy = false;
+          if (submitBtn) submitBtn.disabled = false;
+          if (submitLabel) submitLabel.textContent = "Send message";
+        });
     });
   }
 

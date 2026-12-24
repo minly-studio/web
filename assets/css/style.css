@@ -2408,6 +2408,21 @@ strong {
   padding-top: 4px;
 }
 
+/* Spam trap: a field people never see or fill. Bots do. */
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.btn[disabled] {
+  opacity: 0.6;
+  cursor: default;
+  pointer-events: none;
+}
+
 .form__hint {
   max-width: 36ch;
   font-size: 0.86rem;

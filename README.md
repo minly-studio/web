@@ -20,3 +20,4 @@ python3 -m http.server 8000
 | `assets/fonts/` | Geist and Geist Mono (SIL OFL, see `OFL.txt`) |
 | `assets/img/` | Grain texture and icons |
 | `site.webmanifest` | Icons and app name |
+| `google-sheet/` | Apps Script for the contact form to Google Sheets (setup in its README) |
