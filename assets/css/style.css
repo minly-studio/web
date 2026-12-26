@@ -409,6 +409,7 @@ strong {
   inset: 0 0 auto 0;
   z-index: 120;
   padding: 0 var(--gutter);
+  transition: transform 0.28s var(--ease-out);
   color: var(--cream);
   --nav-fg: var(--cream);
   --nav-fg-soft: rgba(239, 238, 232, 0.72);
@@ -417,6 +418,13 @@ strong {
   --nav-border: rgba(239, 238, 232, 0.08);
   --nav-cta-bg: var(--cream);
   --nav-cta-fg: var(--ink);
+}
+
+/* Scrolling down tucks the pill away so it never sits on top of the copy;
+   scrolling up brings it back. */
+.nav.is-hidden {
+  transform: translateY(-130%);
+  pointer-events: none;
 }
 
 .nav.is-scrolled,
@@ -1052,7 +1060,8 @@ strong {
    -------------------------------------------------------------------------- */
 
 .statement {
-  padding-block: var(--section-pad);
+  padding-top: var(--section-pad);
+  padding-bottom: 0;
 }
 
 .statement__text {
@@ -1082,6 +1091,12 @@ strong {
   background: var(--paper-2);
 }
 
+/* Sub-pages open straight onto a section instead of the home hero, so the
+   first one clears the fixed nav with the same top space as an inner page. */
+.section--page {
+  padding-top: calc(140px + clamp(28px, 5vw, 60px));
+}
+
 /* One 12-column grid: left 5 columns, right 7 columns, 24px gutters. */
 .split {
   display: grid;
@@ -1102,6 +1117,24 @@ strong {
 .section-head .lead {
   max-width: 46ch;
   padding-bottom: 3px;
+}
+
+/* Sub-page heads: the home hero's display type, set on the page grid with
+   the lead beside it, so every page opens the same way. */
+.page-head {
+  align-items: end;
+  margin-bottom: var(--head-gap);
+}
+
+.page-head .display {
+  font-size: clamp(2.2rem, 4.2vw, 3.8rem);
+  line-height: 1.02;
+  max-width: 16ch;
+}
+
+.page-head .lead {
+  max-width: 46ch;
+  padding-bottom: 4px;
 }
 
 /* --------------------------------------------------------------------------
@@ -1137,6 +1170,193 @@ strong {
   line-height: 1.62;
   font-size: 1rem;
   text-wrap: pretty;
+}
+
+/* Home: one glance at the studio. A bento of five real pieces, each a small
+   live sample of its page: the services, the four steps, the fields, the
+   evidence sheet and the studio record. Cards stay quiet: hairline, sheet
+   surface, one arrow. */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  padding: clamp(20px, 2.4vw, 30px);
+  transition: border-color 0.2s var(--ease-out);
+}
+
+.card:hover {
+  border-color: rgba(18, 20, 15, 0.32);
+}
+
+.card--4 { grid-column: span 4; }
+.card--5 { grid-column: span 5; }
+.card--7 { grid-column: span 7; }
+
+.card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(16px, 1.8vw, 24px);
+}
+
+.card__num {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--accent-deep);
+}
+
+.card__title {
+  font-size: 1.08rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+/* The title link covers the whole card, so the card is one target. */
+.card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.card__title a:focus-visible {
+  outline: none;
+}
+
+.card__title a:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.card__more {
+  margin-left: auto;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--muted-2);
+  transition: color 0.2s var(--ease-out), transform 0.25s var(--ease-out);
+}
+
+.card:hover .card__more {
+  color: var(--accent-deep);
+  transform: translateX(3px);
+}
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card-list__row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line-soft);
+  font-size: 0.97rem;
+  line-height: 1.35;
+}
+
+.card-list__row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.card-list__row:last-child {
+  padding-bottom: 0;
+}
+
+.card-list__n {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted-2);
+  min-width: 1.6ch;
+}
+
+.card-list__em {
+  margin-left: auto;
+  text-align: right;
+  color: var(--muted);
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+/* The evidence sheet inside the home card stays interactive: lift it over
+   the stretched title link so the switch and the citations still click. */
+.card .sheet {
+  position: relative;
+  z-index: 1;
+}
+
+/* Docs-style pager at the foot of the inner pages. */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: clamp(24px, 3vw, 40px);
+  padding-block: clamp(20px, 2.4vw, 28px) clamp(56px, 7vw, 88px);
+  border-top: 1px solid var(--line);
+}
+
+.pager__link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.pager__link--next {
+  margin-left: auto;
+  text-align: right;
+}
+
+.pager__dir {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--muted-2);
+}
+
+.pager__name {
+  font-size: 1.02rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  transition: color 0.2s var(--ease-out);
+}
+
+.pager__desc {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  max-width: 36ch;
+  text-wrap: pretty;
+}
+
+.pager__link:hover .pager__name,
+.pager__link:focus-visible .pager__name {
+  color: var(--accent-deep);
 }
 
 /* --------------------------------------------------------------------------
@@ -1349,123 +1569,44 @@ strong {
 }
 
 /* --------------------------------------------------------------------------
-   Approach: segmented tabs on ink
+   Approach: the path, step by step
    -------------------------------------------------------------------------- */
 
-.approach {
-  position: relative;
-  background: var(--ink);
-  color: var(--cream);
-  overflow: clip;
-  isolation: isolate;
-  padding-block: 0;
+.path {
+  border-top: 1px solid var(--line);
 }
 
-.approach .grain {
-  opacity: 0.36;
+.path__step {
+  padding: clamp(24px, 2.8vw, 38px) 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.approach > .wrap {
-  position: relative;
-  z-index: 3;
-}
-
-.approach .lead {
-  color: var(--cream-soft);
-}
-
-/* Approach: four numbered steps in one clean row. While the section scrolls
-   through, the steps light up one after another. */
-
-.steps {
-  position: relative;
-  height: 150vh;
-}
-
-.steps__pin {
-  position: sticky;
-  top: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 100vh;
-  padding: clamp(56px, 9vh, 84px) 0 0;
-}
-
-.steps__pin .section-head {
-  margin-bottom: var(--head-gap);
-}
-
-.steps__row {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: var(--grid-gap);
-  align-items: start;
-}
-
-.step {
-  position: relative;
-  padding-top: 18px;
-  border-top: 2px solid rgba(239, 238, 232, 0.14);
-  transition: border-color 0.2s var(--ease-out);
-}
-
-.step__ordinal {
+.path__num {
   display: block;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   font-family: var(--mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.03em;
-  color: var(--cream-faint);
-  transition: color 0.2s var(--ease-out);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--accent-deep);
 }
 
-.step__title {
-  font-size: clamp(1.12rem, 1.5vw, 1.42rem);
+.path__title {
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
   font-weight: 500;
-  letter-spacing: -0.022em;
-  line-height: 1.22;
-  margin-bottom: 8px;
-  color: rgba(239, 238, 232, 0.4);
+  letter-spacing: -0.028em;
+  line-height: 1.2;
+  max-width: 22ch;
   text-wrap: balance;
-  transition: color 0.2s var(--ease-out);
 }
 
-.step__text {
-  font-size: 0.95rem;
-  line-height: 1.55;
-  color: rgba(239, 238, 232, 0.36);
+.path__text {
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.62;
+  max-width: 54ch;
   text-wrap: pretty;
-  transition: color 0.2s var(--ease-out);
 }
 
-.step.is-past {
-  border-top-color: rgba(239, 238, 232, 0.44);
-}
-
-.step.is-past .step__title {
-  color: rgba(239, 238, 232, 0.66);
-}
-
-.step.is-past .step__text {
-  color: rgba(239, 238, 232, 0.52);
-}
-
-.step.is-active {
-  border-top-color: var(--accent);
-}
-
-.step.is-active .step__ordinal {
-  color: var(--accent);
-}
-
-.step.is-active .step__title {
-  color: var(--cream);
-}
-
-.step.is-active .step__text {
-  color: var(--cream-soft);
-}
 
 /* --------------------------------------------------------------------------
    Evidence sheet (AI section)
@@ -1761,11 +1902,6 @@ strong {
 
 .studio {
   align-items: start;
-}
-
-.studio__copy .h2 {
-  max-width: 13ch;
-  margin-bottom: 20px;
 }
 
 .studio__copy p {
@@ -2069,27 +2205,6 @@ strong {
 
 .footer__base a:hover {
   color: var(--cream);
-}
-
-/* --------------------------------------------------------------------------
-   Inner page hero
-   -------------------------------------------------------------------------- */
-
-.page-hero {
-  padding: calc(140px + clamp(28px, 5vw, 60px)) 0 clamp(36px, 4.5vw, 60px);
-}
-
-.page-hero__grid {
-  align-items: end;
-}
-
-.page-hero .display {
-  max-width: 12ch;
-}
-
-.page-hero .lead {
-  max-width: 44ch;
-  padding-bottom: 6px;
 }
 
 /* --------------------------------------------------------------------------
@@ -2615,65 +2730,33 @@ strong {
     row-gap: 28px;
   }
 
-  .steps {
-    height: auto;
-  }
-
-  .steps__pin {
-    position: static;
-    min-height: 0;
-    padding: 0;
-  }
-
   /* Stacked layout: no side column for the watermark, so it would sit behind
      the lead and the email. Show it only where it has room. */
   .cta__glyph {
     display: none;
   }
 
-  .approach {
-    padding-block: var(--section-pad);
+  .path__step.split {
+    row-gap: 14px;
   }
 
-  .steps__row {
+  .bento {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 0;
+    gap: 12px;
   }
 
-  .step {
-    padding: 22px 0 22px;
-    border-top: 1px solid var(--line-dark);
+  .card--4,
+  .card--5,
+  .card--7 {
+    grid-column: auto;
   }
 
-  /* Without the pinned track there is no "current" step: all four read the
-     same, on one hairline, with no active or past states. */
-  .steps .step,
-  .steps .step.is-past,
-  .steps .step.is-active,
-  .steps .step:first-child {
-    border-top-color: var(--line-dark);
+  .card-list__em {
+    white-space: normal;
   }
 
-  .steps .step:first-child {
-    border-top-width: 1px;
-  }
-
-  .steps .step .step__ordinal,
-  .steps .step.is-past .step__ordinal,
-  .steps .step.is-active .step__ordinal {
-    color: var(--cream-faint);
-  }
-
-  .steps .step .step__title,
-  .steps .step.is-past .step__title,
-  .steps .step.is-active .step__title {
-    color: var(--cream);
-  }
-
-  .steps .step .step__text,
-  .steps .step.is-past .step__text,
-  .steps .step.is-active .step__text {
-    color: var(--cream-soft);
+  .pager {
+    margin-top: 0;
   }
 
   .row.split {
@@ -2819,7 +2902,7 @@ strong {
   }
 
   .section-head .lead,
-  .page-hero .lead {
+  .page-head .lead {
     padding-bottom: 0;
   }
 
@@ -2969,6 +3052,10 @@ strong {
     scroll-behavior: auto;
   }
 
+  .nav {
+    transition: none;
+  }
+
   /* Decorative loops stop; movement is dropped, colour/opacity changes stay. */
   .d-pulse,
   .flow,
@@ -2999,32 +3086,6 @@ strong {
 
   .js .statement__text .w {
     opacity: 1 !important;
-  }
-
-  .steps {
-    height: auto;
-  }
-
-  .steps__pin {
-    position: static;
-    min-height: 0;
-    padding: 0;
-  }
-
-  .approach {
-    padding-block: var(--section-pad);
-  }
-
-  .step {
-    border-top-color: rgba(239, 238, 232, 0.44);
-  }
-
-  .step .step__title {
-    color: var(--cream);
-  }
-
-  .step .step__text {
-    color: var(--cream-soft);
   }
 
   .sources li {

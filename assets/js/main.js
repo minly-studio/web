@@ -146,36 +146,15 @@
   }
 
   /* ---------------------------------------------------------------------
-     Approach: four steps in one row. While the section scrolls through,
-     the steps light up one after another (dot, rule, text).
-     --------------------------------------------------------------------- */
-  var stepsEl = document.querySelector("[data-steps]");
-  var stepCards = stepsEl ? Array.prototype.slice.call(stepsEl.querySelectorAll(".step")) : [];
-  var stepActive = 1;
-
-  function setStep(n) {
-    if (!stepsEl || n === stepActive) return;
-    stepActive = n;
-    stepCards.forEach(function (card) {
-      var num = +card.getAttribute("data-step");
-      card.classList.toggle("is-active", num === n);
-      card.classList.toggle("is-past", num < n);
-    });
-  }
-
-  function measureSteps(vh) {
-    if (!stepsEl || !stepCards.length) return 0;
-    var rect = stepsEl.getBoundingClientRect();
-    var range = rect.height - vh;
-    var progress = range > 0 ? -rect.top / range : 0;
-    progress = Math.max(0, Math.min(1, progress));
-    return Math.min(stepCards.length, 1 + Math.floor(progress * stepCards.length));
-  }
-
-  /* ---------------------------------------------------------------------
      Scroll loop: measure first, then write
      --------------------------------------------------------------------- */
   var ticking = false;
+  var lastY = window.scrollY || 0;
+  /* A reload restores the last scroll, which used to leave the page heading
+     tucked under the fixed pill. Start with the pill tucked away there; it
+     returns on the first upward scroll. */
+  var hidden = lastY > 80;
+  if (nav && hidden) nav.classList.add("is-hidden");
   function onScroll() {
     if (ticking) return;
     ticking = true;
@@ -192,16 +171,35 @@
         progress = (start - rect.top) / (start - end);
         progress = Math.max(0, Math.min(1, progress));
       }
-      var step = stepsEl ? measureSteps(vh) : 0;
-      if (nav) nav.classList.toggle("is-scrolled", scrolled);
+      if (nav) {
+        nav.classList.toggle("is-scrolled", scrolled);
+        /* Tuck the pill away while scrolling down, bring it back on scroll up. */
+        var menuOpen = document.body.classList.contains("menu-open");
+        if (y <= 48 || y < lastY - 4 || menuOpen) hidden = false;
+        else if (y > lastY + 4) hidden = true;
+        nav.classList.toggle("is-hidden", hidden);
+      }
+      lastY = y;
       if (progress >= 0) updateStatement(progress);
-      if (step) setStep(step);
     });
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
   onScroll();
+
+  /* A link to the page you are already on (Talk to us on Contact, Contact in
+     the menu) returns to the top instead of reloading at a kept scroll. */
+  Array.prototype.slice.call(document.querySelectorAll('a[href]')).forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+      var url;
+      try { url = new URL(link.href, location.href); } catch (e) { return; }
+      if (url.origin !== location.origin || url.pathname !== location.pathname || url.hash) return;
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: prefersReduced() ? "auto" : "smooth" });
+    });
+  });
 
   /* ---------------------------------------------------------------------
      Hero: pointer spotlight, moved with transform (no gradient repaint)
@@ -414,7 +412,7 @@
   }
 
   /* ---------------------------------------------------------------------
-     Tab groups: sectors (domains) and approach steps.
+     Tab groups: sectors (domains).
      Switching is direct: panels are shown/hidden immediately.
      --------------------------------------------------------------------- */
   Array.prototype.slice.call(document.querySelectorAll("[data-tabgroup]")).forEach(function (group) {
@@ -526,8 +524,7 @@
   /* ---------------------------------------------------------------------
      Evidence sheet: show sources, link citations and sources
      --------------------------------------------------------------------- */
-  var sheet = document.querySelector("[data-sheet]");
-  if (sheet) {
+  Array.prototype.slice.call(document.querySelectorAll("[data-sheet]")).forEach(function (sheet) {
     var toggle = sheet.querySelector("[data-toggle-sources]");
     var evidence = sheet.querySelector("[data-evidence]");
     var toggleLabel = sheet.querySelector("[data-toggle-label]");
@@ -619,7 +616,7 @@
         light(key, !lit);
       });
     });
-  }
+  });
 
   /* ---------------------------------------------------------------------
      FAQ accordion

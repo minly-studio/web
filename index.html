@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=3" sizes="180x180">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=27">
+  <link rel="stylesheet" href="assets/css/style.css?v=33">
   <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('is-loaded')},1400);</script>
 </head>
 <body id="top">
@@ -25,17 +25,18 @@
   </symbol>
 </svg>
 
+
   <header class="nav" data-nav>
     <div class="nav__inner">
       <a class="brand" href="index.html" aria-label="Minly, home">
         <svg class="brand__logo" viewBox="0 0 2216 868" role="img" aria-label="Minly"><use href="#i-wordmark"/></svg>
       </a>
       <nav class="nav__links" aria-label="Primary">
-        <a href="#what-we-do">What we do</a>
-        <a href="#sectors">Sectors</a>
-        <a href="#approach">Approach</a>
-        <a href="#ai">AI</a>
-        <a href="#studio">Studio</a>
+        <a href="what-we-do.html">What we do</a>
+        <a href="sectors.html">Sectors</a>
+        <a href="approach.html">Approach</a>
+        <a href="ai.html">AI</a>
+        <a href="studio.html">Studio</a>
       </nav>
       <div class="nav__end">
         <a class="nav__cta" href="contact.html">Talk to us</a>
@@ -48,11 +49,11 @@
 
   <div class="menu" id="site-menu" data-menu aria-hidden="true">
     <nav class="menu__nav" aria-label="Menu">
-      <a href="#what-we-do">What we do</a>
-      <a href="#sectors">Sectors</a>
-      <a href="#approach">Approach</a>
-      <a href="#ai">AI</a>
-      <a href="#studio">Studio</a>
+      <a href="what-we-do.html">What we do</a>
+      <a href="sectors.html">Sectors</a>
+      <a href="approach.html">Approach</a>
+      <a href="ai.html">AI</a>
+      <a href="studio.html">Studio</a>
       <a href="contact.html">Contact</a>
     </nav>
     <div class="menu__foot">
@@ -75,11 +76,11 @@
           </h1>
         </div>
         <div class="hero__foot">
-          <p class="hero__lead">Minly is a studio and product company. We build software, data and AI systems for healthcare, legal and financial teams. We also make products of our own in those fields, configured to how each customer works.</p>
+          <p class="hero__lead">Minly is a studio and product company. We build software, data and AI systems for healthcare, legal and financial teams, and products of our own in those fields, configured to each customer.</p>
           <div class="hero__actions">
             <a class="btn btn--light" href="contact.html">Talk to us
             </a>
-            <a class="link link--light" href="#what-we-do">What we do
+            <a class="link link--light" href="what-we-do.html">What we do
               <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </div>
@@ -192,433 +193,78 @@
       </div>
     </section>
 
-    <!-- What we do -->
-    <section class="section" id="what-we-do">
+    <!-- At a glance: five real pieces, one per subject -->
+    <section class="section" id="glance" aria-label="Minly at a glance">
       <div class="wrap">
-        <div class="section-head split">
-          <h2 class="h2" data-reveal>Four kinds of help, often together.</h2>
-          <p class="lead" data-reveal style="--d:.06s">We can take a problem from a first conversation to a running system, or stop at the plan. The shape follows the work.</p>
-        </div>
-        <ul class="rows">
-          <li class="row split" data-reveal>
-            <div>
-              <h3>Product and engineering</h3>
+        <div class="bento">
+          <article class="card card--4" data-reveal>
+            <div class="card__head">
+              <span class="card__num" aria-hidden="true">01</span>
+              <h3 class="card__title"><a href="what-we-do.html">What we do</a></h3>
+              <svg class="card__more" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
-            <p>Web applications, internal tools and integrations that hold up under real clinical, legal and operational load.</p>
-          </li>
-          <li class="row split" data-reveal>
-            <div>
-              <h3>AI systems</h3>
-            </div>
-            <p>Models placed where they belong: retrieval over your own documents, evaluation, human review and clear limits on what a system may decide.</p>
-          </li>
-          <li class="row split" data-reveal>
-            <div>
-              <h3>Data and integration</h3>
-            </div>
-            <p>We connect the systems an organisation already runs on, clean the record, and make the data legible to the people who use it.</p>
-          </li>
-          <li class="row split" data-reveal>
-            <div>
-              <h3>Advisory and product strategy</h3>
-            </div>
-            <p>We map a process with the people who run it, find where software helps, and write the plan before anyone writes the code.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
+            <ul class="card-list">
+              <li class="card-list__row">Product and engineering</li>
+              <li class="card-list__row">AI systems</li>
+              <li class="card-list__row">Data and integration</li>
+              <li class="card-list__row">Advisory and product strategy</li>
+            </ul>
+          </article>
 
-    <!-- Sectors -->
-    <section class="section section--tint" id="sectors">
-      <div class="wrap">
-        <div class="section-head split">
-          <h2 class="h2" data-reveal>Where the details carry weight.</h2>
-          <p class="lead" data-reveal style="--d:.06s">We go deep in a few fields and bring the same care to the next regulated one. These are the ones we return to.</p>
-        </div>
-
-        <div class="domains split" data-tabgroup>
-          <div class="domains__rail" role="tablist" aria-label="Sectors we work in">
-            <button class="domain-tab" role="tab" id="tab-health" aria-selected="true" aria-controls="panel-health" tabindex="0"><span class="domain-tab__label">Healthcare</span></button>
-            <button class="domain-tab" role="tab" id="tab-legal" aria-selected="false" aria-controls="panel-legal" tabindex="-1"><span class="domain-tab__label">Legal</span></button>
-            <button class="domain-tab" role="tab" id="tab-finance" aria-selected="false" aria-controls="panel-finance" tabindex="-1"><span class="domain-tab__label">Financial services</span></button>
-            <button class="domain-tab" role="tab" id="tab-public" aria-selected="false" aria-controls="panel-public" tabindex="-1"><span class="domain-tab__label">Public interest</span></button>
-          </div>
-
-          <div class="domains__body">
-            <div class="domain-panel" role="tabpanel" id="panel-health" aria-labelledby="tab-health">
-              <div class="domain-panel__grid">
-                <div class="domain-panel__text">
-                  <h3>Care where the record is fragmented.</h3>
-                  <p>Clinicians decide with records, guidelines and judgement spread across systems. We bring them together, and keep the clinician in charge.</p>
-                </div>
-                                <figure class="plate">
-                  <svg viewBox="0 0 720 300" role="img" aria-label="A care pathway drawing: four record sheets feed a spine of intake, triage, clinician review and plan. The clinician review is marked by a red dot.">
-                    <text class="d-text" x="36" y="34">the care pathway</text>
-                    <line class="d-thin" x1="36" y1="46" x2="684" y2="46"/>
-                    <g class="d-thin">
-                      <rect x="48" y="72" width="120" height="52" rx="4"/>
-                      <rect x="216" y="72" width="120" height="52" rx="4"/>
-                      <rect x="384" y="72" width="120" height="52" rx="4"/>
-                      <rect x="552" y="72" width="120" height="52" rx="4"/>
-                      <line x1="62" y1="88" x2="140" y2="88"/><line x1="62" y1="100" x2="150" y2="100"/><line x1="62" y1="112" x2="118" y2="112"/>
-                      <line x1="230" y1="88" x2="308" y2="88"/><line x1="230" y1="100" x2="318" y2="100"/><line x1="230" y1="112" x2="286" y2="112"/>
-                      <line x1="398" y1="88" x2="476" y2="88"/><line x1="398" y1="100" x2="486" y2="100"/><line x1="398" y1="112" x2="454" y2="112"/>
-                      <line x1="566" y1="88" x2="644" y2="88"/><line x1="566" y1="100" x2="654" y2="100"/><line x1="566" y1="112" x2="622" y2="112"/>
-                    </g>
-                    <g class="d-dash">
-                      <line x1="108" y1="128" x2="108" y2="182"/>
-                      <line x1="276" y1="128" x2="276" y2="182"/>
-                      <line x1="444" y1="128" x2="444" y2="182"/>
-                      <line x1="612" y1="128" x2="612" y2="182"/>
-                    </g>
-                    <line class="d-primary" x1="36" y1="192" x2="684" y2="192"/>
-                    <circle class="d-node" cx="108" cy="192" r="4.5"/>
-                    <circle class="d-node" cx="276" cy="192" r="4.5"/>
-                    <circle class="d-ring" cx="444" cy="192" r="14"/>
-                    <circle class="d-red" cx="444" cy="192" r="7"/>
-                    <circle class="d-node" cx="612" cy="192" r="4.5"/>
-                    <text class="d-text" x="108" y="226" text-anchor="middle">intake</text>
-                    <text class="d-text" x="276" y="226" text-anchor="middle">triage</text>
-                    <text class="d-text d-text--strong" x="444" y="226" text-anchor="middle">clinician</text>
-                    <text class="d-text" x="612" y="226" text-anchor="middle">plan</text>
-                    <line class="d-thin" x1="36" y1="268" x2="684" y2="268"/>
-                    <g class="d-thin">
-                      <line x1="36" y1="268" x2="36" y2="276"/><line x1="117" y1="268" x2="117" y2="273"/><line x1="198" y1="268" x2="198" y2="273"/><line x1="279" y1="268" x2="279" y2="273"/><line x1="360" y1="268" x2="360" y2="273"/><line x1="441" y1="268" x2="441" y2="273"/><line x1="522" y1="268" x2="522" y2="273"/><line x1="603" y1="268" x2="603" y2="273"/><line x1="684" y1="268" x2="684" y2="276"/>
-                    </g>
-                  </svg>
-                </figure>
-              </div>
+          <article class="card card--4" data-reveal style="--d:.05s">
+            <div class="card__head">
+              <span class="card__num" aria-hidden="true">02</span>
+              <h3 class="card__title"><a href="approach.html">How we work</a></h3>
+              <svg class="card__more" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
-
-            <div class="domain-panel" role="tabpanel" id="panel-legal" aria-labelledby="tab-legal" hidden>
-              <div class="domain-panel__grid">
-                <div class="domain-panel__text">
-                  <h3>Document-heavy, deadline-bound work.</h3>
-                  <p>Long files and short dates. We build review and drafting tools that keep the source visible, so every answer traces to a clause.</p>
-                </div>
-                                <figure class="plate">
-                  <svg viewBox="0 0 720 300" role="img" aria-label="A drafting drawing: a draft note links by dotted citation lines to four clauses in the matter file. The sign-off is marked by a red dot.">
-                    <text class="d-text" x="36" y="34">the matter file</text>
-                    <line class="d-thin" x1="36" y1="46" x2="684" y2="46"/>
-                    <g class="d-thin">
-                      <rect x="456" y="66" width="228" height="42" rx="4"/>
-                      <rect x="456" y="114" width="228" height="42" rx="4"/>
-                      <rect x="456" y="162" width="228" height="42" rx="4"/>
-                      <rect x="456" y="210" width="228" height="42" rx="4"/>
-                      <line x1="470" y1="87" x2="528" y2="87"/>
-                      <line x1="470" y1="135" x2="528" y2="135"/>
-                      <line x1="470" y1="183" x2="528" y2="183"/>
-                      <line x1="470" y1="231" x2="528" y2="231"/>
-                    </g>
-                    <text class="d-text" x="668" y="93" text-anchor="end">cl. 4.2</text>
-                    <text class="d-text" x="668" y="141" text-anchor="end">cl. 7.1</text>
-                    <text class="d-text" x="668" y="189" text-anchor="end">policy 12</text>
-                    <text class="d-text" x="668" y="237" text-anchor="end">annex B</text>
-                    <circle class="d-node" cx="456" cy="87" r="3"/>
-                    <circle class="d-node" cx="456" cy="135" r="3"/>
-                    <circle class="d-node" cx="456" cy="183" r="3"/>
-                    <circle class="d-node" cx="456" cy="231" r="3"/>
-                    <g class="d-dash">
-                      <path d="M328 108 L456 87"/>
-                      <path d="M328 140 L456 135"/>
-                      <path d="M328 172 L456 183"/>
-                      <path d="M328 218 L456 231"/>
-                    </g>
-                    <rect class="d-primary" x="36" y="86" width="292" height="152" rx="6"/>
-                    <text class="d-text d-text--strong" x="54" y="118">draft</text>
-                    <g class="d-thin">
-                      <line x1="54" y1="140" x2="300" y2="140"/>
-                      <line x1="54" y1="154" x2="272" y2="154"/>
-                      <line x1="54" y1="168" x2="238" y2="168"/>
-                    </g>
-                    <text class="d-text" x="54" y="212">a person signs</text>
-                    <circle class="d-ring" cx="298" cy="206" r="13"/>
-                    <circle class="d-red" cx="298" cy="206" r="6.5"/>
-                    <line class="d-thin" x1="36" y1="268" x2="684" y2="268"/>
-                    <g class="d-thin">
-                      <line x1="36" y1="268" x2="36" y2="276"/><line x1="117" y1="268" x2="117" y2="273"/><line x1="198" y1="268" x2="198" y2="273"/><line x1="279" y1="268" x2="279" y2="273"/><line x1="360" y1="268" x2="360" y2="273"/><line x1="441" y1="268" x2="441" y2="273"/><line x1="522" y1="268" x2="522" y2="273"/><line x1="603" y1="268" x2="603" y2="273"/><line x1="684" y1="268" x2="684" y2="276"/>
-                    </g>
-                  </svg>
-                </figure>
-              </div>
-            </div>
-
-            <div class="domain-panel" role="tabpanel" id="panel-finance" aria-labelledby="tab-finance" hidden>
-              <div class="domain-panel__grid">
-                <div class="domain-panel__text">
-                  <h3>Where every figure has to reconcile.</h3>
-                  <p>Financial teams answer to regulators, auditors or customers. We build pipelines and models whose numbers can always be explained.</p>
-                </div>
-                                <figure class="plate">
-                  <svg viewBox="0 0 720 300" role="img" aria-label="A ledger drawing: three entries converge on a single reconciled point, reviewed and then reported. The review is marked by a red dot.">
-                    <text class="d-text" x="36" y="34">the ledger, march</text>
-                    <line class="d-thin" x1="36" y1="46" x2="684" y2="46"/>
-                    <rect class="d-bar" x="36" y="80" width="224" height="16" rx="3"/>
-                    <rect class="d-bar" x="36" y="128" width="156" height="16" rx="3"/>
-                    <rect class="d-bar" x="36" y="176" width="258" height="16" rx="3"/>
-                    <text class="d-text" x="420" y="93" text-anchor="end">1,240.00</text>
-                    <text class="d-text" x="420" y="141" text-anchor="end">-430.50</text>
-                    <text class="d-text" x="420" y="189" text-anchor="end">816.40</text>
-                    <circle class="d-node" cx="438" cy="88" r="3"/>
-                    <circle class="d-node" cx="438" cy="136" r="3"/>
-                    <circle class="d-node" cx="438" cy="184" r="3"/>
-                    <g class="d-dash">
-                      <path d="M446 88 C 478 88, 508 124, 534 133"/>
-                      <path d="M446 136 L 534 136"/>
-                      <path d="M446 184 C 478 184, 508 148, 534 139"/>
-                    </g>
-                    <circle class="d-ring" cx="548" cy="136" r="14"/>
-                    <circle class="d-red" cx="548" cy="136" r="7"/>
-                    <line class="d-primary" x1="562" y1="136" x2="684" y2="136"/>
-                    <text class="d-text d-text--strong" x="548" y="172" text-anchor="middle">review</text>
-                    <text class="d-text" x="684" y="114" text-anchor="end">reported</text>
-                    <line class="d-thin" x1="36" y1="268" x2="684" y2="268"/>
-                    <g class="d-thin">
-                      <line x1="36" y1="268" x2="36" y2="276"/><line x1="117" y1="268" x2="117" y2="273"/><line x1="198" y1="268" x2="198" y2="273"/><line x1="279" y1="268" x2="279" y2="273"/><line x1="360" y1="268" x2="360" y2="273"/><line x1="441" y1="268" x2="441" y2="273"/><line x1="522" y1="268" x2="522" y2="273"/><line x1="603" y1="268" x2="603" y2="273"/><line x1="684" y1="268" x2="684" y2="276"/>
-                    </g>
-                  </svg>
-                </figure>
-              </div>
-            </div>
-
-            <div class="domain-panel" role="tabpanel" id="panel-public" aria-labelledby="tab-public" hidden>
-              <div class="domain-panel__grid">
-                <div class="domain-panel__text">
-                  <h3>Small teams, serious mandates.</h3>
-                  <p>Research groups, public bodies and non-profits often need one good tool. We scope it, build the first version and leave the documentation.</p>
-                </div>
-                                <figure class="plate">
-                  <svg viewBox="0 0 720 300" role="img" aria-label="A drawing: scattered collected data points link by dotted review lines to one public record sheet. The review is marked by a red dot.">
-                    <text class="d-text" x="36" y="34">the public record</text>
-                    <line class="d-thin" x1="36" y1="46" x2="684" y2="46"/>
-                    <g class="d-dot">
-                      <circle cx="48" cy="80" r="2.5"/>
-                      <circle cx="96" cy="80" r="2.5"/>
-                      <circle cx="120" cy="80" r="2.5"/>
-                      <circle cx="144" cy="80" r="2.5"/>
-                      <circle cx="168" cy="80" r="2.5"/>
-                      <circle cx="192" cy="80" r="2.5"/>
-                      <circle cx="216" cy="80" r="2.5"/>
-                      <circle cx="48" cy="104" r="2.5"/>
-                      <circle cx="72" cy="104" r="2.5"/>
-                      <circle cx="96" cy="104" r="2.5"/>
-                      <circle cx="120" cy="104" r="2.5"/>
-                      <circle cx="168" cy="104" r="2.5"/>
-                      <circle cx="192" cy="104" r="2.5"/>
-                      <circle cx="216" cy="104" r="2.5"/>
-                      <circle cx="48" cy="128" r="2.5"/>
-                      <circle cx="72" cy="128" r="2.5"/>
-                      <circle cx="120" cy="128" r="2.5"/>
-                      <circle cx="144" cy="128" r="2.5"/>
-                      <circle cx="168" cy="128" r="2.5"/>
-                      <circle cx="216" cy="128" r="2.5"/>
-                      <circle cx="48" cy="152" r="2.5"/>
-                      <circle cx="96" cy="152" r="2.5"/>
-                      <circle cx="120" cy="152" r="2.5"/>
-                      <circle cx="144" cy="152" r="2.5"/>
-                      <circle cx="168" cy="152" r="2.5"/>
-                      <circle cx="192" cy="152" r="2.5"/>
-                      <circle cx="216" cy="152" r="2.5"/>
-                      <circle cx="48" cy="176" r="2.5"/>
-                      <circle cx="72" cy="176" r="2.5"/>
-                      <circle cx="96" cy="176" r="2.5"/>
-                      <circle cx="120" cy="176" r="2.5"/>
-                      <circle cx="144" cy="176" r="2.5"/>
-                      <circle cx="192" cy="176" r="2.5"/>
-                      <circle cx="216" cy="176" r="2.5"/>
-                      <circle cx="48" cy="200" r="2.5"/>
-                      <circle cx="72" cy="200" r="2.5"/>
-                      <circle cx="96" cy="200" r="2.5"/>
-                      <circle cx="144" cy="200" r="2.5"/>
-                      <circle cx="168" cy="200" r="2.5"/>
-                      <circle cx="192" cy="200" r="2.5"/>
-                      <circle cx="216" cy="200" r="2.5"/>
-                    </g>
-                    <g class="d-lit">
-                      <circle cx="72" cy="80" r="3.5"/>
-                      <circle cx="144" cy="104" r="3.5"/>
-                      <circle cx="96" cy="128" r="3.5"/>
-                      <circle cx="192" cy="128" r="3.5"/>
-                      <circle cx="72" cy="152" r="3.5"/>
-                      <circle cx="168" cy="176" r="3.5"/>
-                      <circle cx="120" cy="200" r="3.5"/>
-                    </g>
-                    <g class="d-dash">
-                      <path d="M74 82 C 160 92, 280 120, 372 134"/>
-                      <path d="M146 106 C 220 112, 300 126, 372 135"/>
-                      <path d="M98 130 C 190 132, 290 134, 372 136"/>
-                      <path d="M194 130 C 260 132, 310 134, 372 136"/>
-                      <path d="M74 152 C 160 150, 270 142, 372 138"/>
-                      <path d="M170 176 C 240 168, 310 148, 372 140"/>
-                      <path d="M122 200 C 200 186, 300 152, 372 142"/>
-                    </g>
-                    <circle class="d-ring" cx="388" cy="136" r="14"/>
-                    <circle class="d-red" cx="388" cy="136" r="7"/>
-                    <line class="d-primary" x1="402" y1="136" x2="484" y2="136"/>
-                    <rect class="d-primary" x="484" y="78" width="200" height="116" rx="6"/>
-                    <g class="d-thin">
-                      <line x1="500" y1="100" x2="664" y2="100"/>
-                      <line x1="500" y1="118" x2="632" y2="118"/>
-                      <line x1="500" y1="136" x2="660" y2="136"/>
-                      <line x1="500" y1="154" x2="618" y2="154"/>
-                      <line x1="500" y1="172" x2="644" y2="172"/>
-                    </g>
-                    <text class="d-text" x="146" y="236" text-anchor="middle">data, as collected</text>
-                    <text class="d-text d-text--strong" x="388" y="172" text-anchor="middle">review</text>
-                    <text class="d-text" x="584" y="228" text-anchor="middle">public record</text>
-                    <line class="d-thin" x1="36" y1="268" x2="684" y2="268"/>
-                    <g class="d-thin">
-                      <line x1="36" y1="268" x2="36" y2="276"/><line x1="117" y1="268" x2="117" y2="273"/><line x1="198" y1="268" x2="198" y2="273"/><line x1="279" y1="268" x2="279" y2="273"/><line x1="360" y1="268" x2="360" y2="273"/><line x1="441" y1="268" x2="441" y2="273"/><line x1="522" y1="268" x2="522" y2="273"/><line x1="603" y1="268" x2="603" y2="273"/><line x1="684" y1="268" x2="684" y2="276"/>
-                    </g>
-                  </svg>
-                </figure>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Approach -->
-    <section class="approach section" id="approach">
-      <div class="grain" aria-hidden="true"></div>
-      <div class="wrap">
-        <div class="steps" data-steps>
-          <div class="steps__pin">
-            <div class="section-head split">
-              <h2 class="h2" data-reveal>We start with how the work is really done.</h2>
-              <p class="lead" data-reveal style="--d:.06s">No discovery theatre. We sit with the people doing the job, write down the constraints, and build the smallest thing that is honestly useful.</p>
-            </div>
-            <ol class="steps__row" aria-label="Our approach, step by step">
-              <li class="step is-active" data-step="1">
-                <span class="step__ordinal" aria-hidden="true">1</span>
-                <h3 class="step__title">Start with the people who do the job.</h3>
-                <p class="step__text">Shadow the desk, the phone line and the hand-off. Write down what people wait for.</p>
-              </li>
-              <li class="step" data-step="2">
-                <span class="step__ordinal" aria-hidden="true">2</span>
-                <h3 class="step__title">Write the constraints down first.</h3>
-                <p class="step__text">Consent, audit, deadlines. The system carries them instead of working around them.</p>
-              </li>
-              <li class="step" data-step="3">
-                <span class="step__ordinal" aria-hidden="true">3</span>
-                <h3 class="step__title">A working slice, on real data.</h3>
-                <p class="step__text">One real job, end to end, on real records. No demo features.</p>
-              </li>
-              <li class="step" data-step="4">
-                <span class="step__ordinal" aria-hidden="true">4</span>
-                <h3 class="step__title">Proof, then a clean exit.</h3>
-                <p class="step__text">Real users, real failure cases, then documentation and a clean handover.</p>
-              </li>
+            <ol class="card-list">
+              <li class="card-list__row"><span class="card-list__n" aria-hidden="true">1</span>Start with the people who do the job</li>
+              <li class="card-list__row"><span class="card-list__n" aria-hidden="true">2</span>Write the constraints down first</li>
+              <li class="card-list__row"><span class="card-list__n" aria-hidden="true">3</span>A working slice, on real data</li>
+              <li class="card-list__row"><span class="card-list__n" aria-hidden="true">4</span>Proof, then a clean exit</li>
             </ol>
-          </div>
-        </div>
-      </div>
-    </section>
+          </article>
 
-    <!-- AI / evidence -->
+          <article class="card card--4" data-reveal style="--d:.1s">
+            <div class="card__head">
+              <span class="card__num" aria-hidden="true">03</span>
+              <h3 class="card__title"><a href="sectors.html">Where we work</a></h3>
+              <svg class="card__more" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <ul class="card-list">
+              <li class="card-list__row">Healthcare<span class="card-list__em">the care pathway</span></li>
+              <li class="card-list__row">Legal<span class="card-list__em">the matter file</span></li>
+              <li class="card-list__row">Financial services<span class="card-list__em">the ledger</span></li>
+              <li class="card-list__row">Public interest<span class="card-list__em">the public record</span></li>
+            </ul>
+          </article>
 
+          <article class="card card--7" data-reveal>
+            <div class="card__head">
+              <span class="card__num" aria-hidden="true">04</span>
+              <h3 class="card__title"><a href="ai.html">AI</a></h3>
+              <svg class="card__more" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <ul class="card-list">
+              <li class="card-list__row">One part of the system<span class="card-list__em">not the system</span></li>
+              <li class="card-list__row">Evidence before answers<span class="card-list__em">every claim points to its source</span></li>
+              <li class="card-list__row">Boring where it counts<span class="card-list__em">plain proof for data and logs</span></li>
+              <li class="card-list__row">The person decides<span class="card-list__em">draft, never a decision</span></li>
+            </ul>
+          </article>
 
-    <section class="section" id="ai">
-      <div class="wrap">
-        <div class="section-head split">
-          <h2 class="h2" data-reveal>A model proposes. A person decides.</h2>
-          <p class="lead" data-reveal style="--d:.06s">We use AI as one part of a system, not the system. Where a model reads, drafts, searches or triages, we build the things around it that make its work checkable.</p>
-        </div>
-
-        <div class="ai__grid split">
-          <div class="ai__notes">
-            <div class="ai__lead" data-reveal>
-              <h3>One part of the system</h3>
-              <p>We design around the data a model reads, the evaluation it has to pass, the person who signs off, and the record of what happened.</p>
+          <article class="card card--5" data-reveal style="--d:.06s">
+            <div class="card__head">
+              <span class="card__num" aria-hidden="true">05</span>
+              <h3 class="card__title"><a href="studio.html">Studio</a></h3>
+              <svg class="card__more" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
-            <div class="ai__pair">
-              <div data-reveal style="--d:.06s">
-                <h3>Evidence before answers</h3>
-                <p>If a system cannot point to the file, the record or the rule it used, we treat the answer as a draft, not a decision.</p>
-              </div>
-              <div data-reveal style="--d:.1s">
-                <h3>Boring where it counts</h3>
-                <p>The database, the audit log and the backup get the plain, proven choice. Novelty goes into the part that actually helps people.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="sheet" data-sheet data-reveal style="--d:.08s">
-            <div class="sheet__bar">
-              <span class="sheet__state" data-sheet-state>Draft</span>
-              <button class="switch" type="button" role="switch" aria-checked="false" aria-controls="sheet-evidence" data-toggle-sources>
-                <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
-                <span data-toggle-label>Show sources</span>
-              </button>
-            </div>
-            <p class="sheet__text">The request <button type="button" class="cite" data-cite="1">qualifies for the fast track</button>. <button type="button" class="cite" data-cite="2">The assessment was signed off last month</button>, and <button type="button" class="cite" data-cite="3">the policy review is still open</button>.</p>
-            <div class="sheet__evidence" id="sheet-evidence" data-evidence aria-hidden="true">
-              <div>
-                <ul class="sources">
-                  <li data-cite="1"><span class="source__num">1</span><div><strong>Policy, section 4</strong><span class="source__desc">The eligibility rule as it stood on the date of the request.</span></div></li>
-                  <li data-cite="2"><span class="source__num">2</span><div><strong>Assessment record, entry 2214</strong><span class="source__desc">Signed and dated, linked to this case.</span></div></li>
-                  <li data-cite="3"><span class="source__num">3</span><div><strong>Open review, ref. 87</strong><span class="source__desc">Cited as still open, not assumed complete.</span></div></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Studio -->
-    <section class="section section--tint" id="studio">
-      <div class="wrap">
-        <div class="studio split">
-          <div class="studio__copy" data-reveal>
-            <h2 class="h2">A small studio, on purpose.</h2>
-            <p>Minly is an independent studio. We are engineers, designers and advisors who stay close to the problem, and we build products of our own in the same fields we work in.</p>
-            <p>Senior people on the work, no layer between the person who understands the problem and the person who builds the answer, and the freedom to recommend the boring solution when the boring solution is right.</p>
-          </div>
-          <dl class="facts" data-reveal style="--d:.06s">
-            <div><dt>Discipline</dt><dd>Software, data and AI</dd></div>
-            <div><dt>Fields</dt><dd>Healthcare, law, financial services, public interest</dd></div>
-            <div><dt>Shape</dt><dd>Studio and product company</dd></div>
-            <div><dt>Products</dt><dd>Our own products in the same fields, configured to each customer</dd></div>
-            <div><dt>Team</dt><dd>Senior people on the work</dd></div>
-            <div><dt>Ownership</dt><dd>You own what we build for you</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section" id="questions">
-      <div class="wrap">
-        <div class="faq__grid split">
-          <div class="faq__intro">
-            <h2 class="h2" data-reveal>What people ask first.</h2>
-            <p class="lead" data-reveal style="--d:.06s">If yours is not here, write to us. We answer plainly.</p>
-          </div>
-          <div class="faq__list" data-faq>
-            <div class="faq__item" data-reveal>
-              <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">Do you build products of your own?<span class="faq__icon" aria-hidden="true"></span></button></h3>
-              <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>Yes. Minly is a studio and a product company. We build products of our own in the same fields we work in, and configure each one to how a customer works.</p></div></div>
-            </div>
-            <div class="faq__item" data-reveal style="--d:.04s">
-              <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">How do you use AI?<span class="faq__icon" aria-hidden="true"></span></button></h3>
-              <div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p>As one part of a system, not the system. We use models for reading, drafting, search and triage, with evaluation, source links and a person accountable for the result. We will also tell you when a model is the wrong tool.</p></div></div>
-            </div>
-            <div class="faq__item" data-reveal style="--d:.08s">
-              <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">What does an engagement look like?<span class="faq__icon" aria-hidden="true"></span></button></h3>
-              <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p>It usually starts with a short scoping piece: two to four weeks to understand the process, the constraints and the options. From there we can build, advise, or hand you a plan. You decide at each step.</p></div></div>
-            </div>
-            <div class="faq__item" data-reveal style="--d:.12s">
-              <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">Can you work with our existing team?<span class="faq__icon" aria-hidden="true"></span></button></h3>
-              <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p>Yes. We often work alongside in-house engineers, clinicians, lawyers and product people. We document as we go, so the knowledge stays when we leave.</p></div></div>
-            </div>
-            <div class="faq__item" data-reveal style="--d:.16s">
-              <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">Who owns the work?<span class="faq__icon" aria-hidden="true"></span></button></h3>
-              <div class="faq__a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div><p>We agree ownership, licences and access in writing before work begins. The default we recommend is that you own what we build for you.</p></div></div>
-            </div>
-          </div>
+            <ul class="card-list">
+              <li class="card-list__row">Discipline<span class="card-list__em">Software, data and AI</span></li>
+              <li class="card-list__row">Team<span class="card-list__em">Senior people on the work</span></li>
+              <li class="card-list__row">Ownership<span class="card-list__em">You own what we build for you</span></li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
@@ -631,7 +277,7 @@
           <svg class="cta__glyph" viewBox="0 0 2216 868" aria-hidden="true"><use href="#i-wordmark"/></svg>
           <div class="cta__content">
             <h2 class="h2" data-reveal>Start with the problem.</h2>
-            <p class="lead" data-reveal style="--d:.06s">Tell us what is slow, risky or stuck. A paragraph is enough. We will reply with a straight answer, including whether we are the right studio.</p>
+            <p class="lead" data-reveal style="--d:.06s">Tell us what is slow, risky or stuck. A paragraph is enough. We reply with a straight answer.</p>
             <div class="cta__actions" data-reveal style="--d:.12s">
               <a class="btn btn--light" href="contact.html">Talk to us
               </a>
@@ -641,6 +287,7 @@
         </div>
       </div>
     </section>
+  
   </main>
 
   <footer class="footer">
@@ -651,11 +298,11 @@
         </div>
         <nav class="footer__col" aria-label="Footer">
           <p class="footer__h">Explore</p>
-          <a href="index.html#what-we-do">What we do</a>
-          <a href="index.html#sectors">Sectors</a>
-          <a href="index.html#approach">Approach</a>
-          <a href="index.html#ai">AI</a>
-          <a href="#studio">Studio</a>
+          <a href="what-we-do.html">What we do</a>
+          <a href="sectors.html">Sectors</a>
+          <a href="approach.html">Approach</a>
+          <a href="ai.html">AI</a>
+          <a href="studio.html">Studio</a>
           <a href="contact.html">Contact</a>
         </nav>
         <div class="footer__col">
@@ -672,6 +319,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=27" defer></script>
+  <script src="assets/js/main.js?v=35" defer></script>
 </body>
 </html>

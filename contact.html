@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=3" sizes="180x180">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=27">
+  <link rel="stylesheet" href="assets/css/style.css?v=33">
   <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('is-loaded')},1400);</script>
 </head>
 <body id="top">
@@ -31,11 +31,11 @@
         <svg class="brand__logo" viewBox="0 0 2216 868" role="img" aria-label="Minly"><use href="#i-wordmark"/></svg>
       </a>
       <nav class="nav__links" aria-label="Primary">
-        <a href="index.html#what-we-do">What we do</a>
-        <a href="index.html#sectors">Sectors</a>
-        <a href="index.html#approach">Approach</a>
-        <a href="index.html#ai">AI</a>
-        <a href="index.html#studio">Studio</a>
+        <a href="what-we-do.html">What we do</a>
+        <a href="sectors.html">Sectors</a>
+        <a href="approach.html">Approach</a>
+        <a href="ai.html">AI</a>
+        <a href="studio.html">Studio</a>
       </nav>
       <div class="nav__end">
         <a class="nav__cta" href="contact.html" aria-current="page">Talk to us</a>
@@ -48,11 +48,11 @@
 
   <div class="menu" id="site-menu" data-menu aria-hidden="true">
     <nav class="menu__nav" aria-label="Menu">
-      <a href="index.html#what-we-do">What we do</a>
-      <a href="index.html#sectors">Sectors</a>
-      <a href="index.html#approach">Approach</a>
-      <a href="index.html#ai">AI</a>
-      <a href="index.html#studio">Studio</a>
+      <a href="what-we-do.html">What we do</a>
+      <a href="sectors.html">Sectors</a>
+      <a href="approach.html">Approach</a>
+      <a href="ai.html">AI</a>
+      <a href="studio.html">Studio</a>
       <a href="contact.html">Contact</a>
     </nav>
     <div class="menu__foot">
@@ -63,15 +63,12 @@
   </div>
 
   <main id="main">
-    <section class="page-hero">
-      <div class="wrap page-hero__grid split">
-        <h1 class="display">Start with the problem.</h1>
-        <p class="lead">Tell us what is slow, risky or stuck. A paragraph is enough. We will reply with a straight answer, including whether we are the right studio.</p>
-      </div>
-    </section>
-
-    <section class="section">
+    <section class="section section--page">
       <div class="wrap">
+        <div class="page-head split">
+          <h1 class="display" data-reveal>Start with the problem.</h1>
+          <p class="lead" data-reveal style="--d:.06s">Tell us what is slow, risky or stuck. A paragraph is enough. We will reply with a straight answer, including whether we are the right studio.</p>
+        </div>
         <div class="contact split">
           <!-- The form posts to the Google Apps Script web app URL in data-endpoint.
                Setup steps are in google-sheet/README.md. Until it is filled in,
@@ -137,6 +134,19 @@
         </div>
       </div>
     </section>
+    <!-- Next -->
+    <nav class="pager wrap" aria-label="More pages">
+      <a class="pager__link pager__link--prev" href="studio.html">
+        <span class="pager__dir">Previous</span>
+        <span class="pager__name">Studio</span>
+        <span class="pager__desc">The facts, the team, and the questions people ask first</span>
+      </a>
+      <a class="pager__link pager__link--next" href="index.html">
+        <span class="pager__dir">Next</span>
+        <span class="pager__name">Home</span>
+        <span class="pager__desc">Who we are and how we work</span>
+      </a>
+    </nav>
   </main>
 
   <footer class="footer">
@@ -148,11 +158,11 @@
         </div>
         <nav class="footer__col" aria-label="Footer">
           <p class="footer__h">Explore</p>
-          <a href="index.html#what-we-do">What we do</a>
-          <a href="index.html#sectors">Sectors</a>
-          <a href="index.html#approach">Approach</a>
-          <a href="index.html#ai">AI</a>
-          <a href="index.html#studio">Studio</a>
+          <a href="what-we-do.html">What we do</a>
+          <a href="sectors.html">Sectors</a>
+          <a href="approach.html">Approach</a>
+          <a href="ai.html">AI</a>
+          <a href="studio.html">Studio</a>
           <a href="contact.html">Contact</a>
         </nav>
         <div class="footer__col">
@@ -169,6 +179,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=27" defer></script>
+  <script src="assets/js/main.js?v=35" defer></script>
 </body>
 </html>
